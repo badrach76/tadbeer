@@ -1,0 +1,10 @@
+{
+  "name": "تدبير - المساعد الشخصي لإدارة الحياة",
+  "short_name": "تدبير",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f6f4f0",
+  "theme_color": "#24364b",
+  "lang": "ar",
+  "dir": "rtl"
+}
