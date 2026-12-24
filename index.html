@@ -1,100 +1,21 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#24364b">
-<meta name="description" content="تدبير — مساعدك الشخصي لتنظيم الوقت والمال والالتزامات">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
-<title>تدبير | المساعد الشخصي</title>
-</head>
-<body>
-<header class="topbar">
-  <div class="brand"><div class="brand-mark">ت</div><div><strong>تدبير</strong><small>المساعد الشخصي لإدارة الحياة</small></div></div>
-  <div class="top-actions"><span id="todayLabel"></span><button class="icon-btn" id="lockBtn" title="قفل التطبيق">🔒</button></div>
-</header>
-<div id="lockScreen" class="lock-screen hidden">
-  <div class="lock-card"><div class="brand-mark large">ت</div><h2>مرحباً بك في تدبير</h2><p>أدخل رمز الدخول لفتح بياناتك</p><input id="unlockPin" type="password" inputmode="numeric" placeholder="رمز الدخول"><button class="primary" id="unlockBtn">فتح التطبيق</button><small id="lockError"></small></div>
-</div>
-<div class="layout" id="appLayout">
-<aside class="sidebar">
-  <div class="side-caption">مساحة العمل</div>
-  <button class="nav-item active" data-page="home">▦ <span>لوحة القيادة</span></button>
-  <button class="nav-item" data-page="tasks">☑ <span>المهام الأسبوعية</span></button>
-  <button class="nav-item" data-page="debts">⇄ <span>الديون والمستحقات</span></button>
-  <button class="nav-item" data-page="finance">◈ <span>الميزانية والمصاريف</span></button>
-  <button class="nav-item" data-page="zakat">✧ <span>إدارة الزكاة</span></button>
-  <button class="nav-item" data-page="notes">✎ <span>الملاحظات والأهداف</span></button>
-  <button class="nav-item" data-page="reports">▤ <span>التقارير</span></button>
-  <div class="sidebar-foot">بياناتك محفوظة على هذا الجهاز</div>
-</aside>
-<main class="main">
-  <section id="page-home" class="page active">
-    <div class="page-heading"><div><span class="eyebrow">نظرة عامة</span><h1>لوحة القيادة</h1><p>رتّب يومك، وتابع التزاماتك، وخذ قراراتك بوعي.</p></div><button class="primary" data-action="quick-task">＋ مهمة جديدة</button></div>
-    <div class="summary-grid" id="summaryCards"></div>
-    <div class="dashboard-grid">
-      <div class="panel"><div class="panel-head"><h2>مهام اليوم</h2><button class="text-btn" data-goto="tasks">عرض الكل ←</button></div><div id="todayTasks" class="task-list"></div></div>
-      <div class="panel"><div class="panel-head"><h2>التزامات مالية قريبة</h2><button class="text-btn" data-goto="debts">إدارة الديون ←</button></div><div id="upcomingDebts"></div></div>
-      <div class="panel"><div class="panel-head"><h2>ملخص الميزانية</h2><button class="text-btn" data-goto="finance">التفاصيل ←</button></div><div id="financeSummary"></div></div>
-      <div class="panel reflection"><div class="panel-head"><h2>مراجعة اليوم</h2><span class="pill">دقيقة للتأمل</span></div><p>ما أهم ما أنجزته اليوم؟ وما الذي يحتاج إلى إعادة ترتيب؟</p><textarea id="dailyReflection" rows="3" placeholder="اكتب خلاصة يومك..."></textarea><button class="secondary" id="saveReflection">حفظ المراجعة</button></div>
-    </div>
-  </section>
-
-  <section id="page-tasks" class="page">
-    <div class="page-heading"><div><span class="eyebrow">التخطيط والتنفيذ</span><h1>المهام الأسبوعية</h1><p>خطّط لأيامك السبعة وتابع ما أُنجز وما تأخر.</p></div><button class="primary" id="addTaskBtn">＋ إضافة مهمة</button></div>
-    <div class="toolbar"><label>الأسبوع ابتداءً من <input type="date" id="weekStart"></label><select id="taskFilter"><option value="all">كل المهام</option><option value="open">غير المنجزة</option><option value="done">المنجزة</option><option value="late">المتأخرة</option></select></div>
-    <div id="weekGrid" class="week-grid"></div>
-  </section>
-
-  <section id="page-debts" class="page">
-    <div class="page-heading"><div><span class="eyebrow">الحقوق والالتزامات</span><h1>الديون والمستحقات</h1><p>تابع ما عليك وما لك، وسجّل الأداءات الجزئية بدقة.</p></div><button class="primary" id="addDebtBtn">＋ تسجيل دين</button></div>
-    <div class="summary-grid compact" id="debtCards"></div>
-    <div class="panel"><div class="panel-head"><h2>سجل الديون</h2><select id="debtFilter"><option value="all">الكل</option><option value="owed">ديون عليّ</option><option value="receivable">ديون لي</option></select></div><div class="table-wrap"><table><thead><tr><th>الطرف</th><th>النوع</th><th>الأصل</th><th>المؤدى/المسترجع</th><th>المتبقي</th><th>الاستحقاق</th><th>الأولوية</th><th>إجراء</th></tr></thead><tbody id="debtRows"></tbody></table></div></div>
-  </section>
-
-  <section id="page-finance" class="page">
-    <div class="page-heading"><div><span class="eyebrow">الوعي المالي</span><h1>الميزانية والمصاريف</h1><p>اعرف أين يذهب مالك، وحدّد سقفاً واقعياً للإنفاق.</p></div><button class="primary" id="addTransactionBtn">＋ تسجيل حركة</button></div>
-    <div class="summary-grid compact" id="financeCards"></div>
-    <div class="panel budget-panel"><div class="panel-head"><h2>الميزانية الشهرية</h2><label>السقف بالدرهم <input type="number" min="0" id="budgetInput" placeholder="مثلاً 5000"></label><button class="secondary" id="saveBudget">حفظ السقف</button></div><div id="budgetProgress"></div></div>
-    <div class="panel"><div class="panel-head"><h2>سجل الحركات المالية</h2><select id="transactionFilter"><option value="all">كل الحركات</option><option value="income">المداخيل</option><option value="expense">المصاريف</option></select></div><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>التصنيف</th><th>النوع</th><th>المبلغ</th><th>إجراء</th></tr></thead><tbody id="transactionRows"></tbody></table></div></div>
-  </section>
-
-  <section id="page-zakat" class="page">
-    <div class="page-heading"><div><span class="eyebrow">عبادة وحق مالي</span><h1>إدارة الزكاة</h1><p>سجّل عناصر أموالك الزكوية وتابع الحول والأداء.</p></div><button class="primary" id="addZakatBtn">＋ تسجيل أداء زكاة</button></div>
-    <div class="notice">هذه أداة تنظيمية مساعدة وليست فتوى. تختلف أحكام الزكاة باختلاف نوع المال والديون والحول؛ راجع أهل العلم في الحالات الخاصة، ولا تعتمد على جمع آلي لكل الأرصدة.</div>
-    <div class="panel"><div class="panel-head"><h2>تقدير أولي لزكاة المال</h2><span class="pill">نسبة افتراضية 2.5%</span></div><div class="zakat-grid">
-      <label>النقد والحسابات (درهم)<input type="number" id="zCash" min="0" value="0"></label>
-      <label>عروض التجارة (درهم)<input type="number" id="zTrade" min="0" value="0"></label>
-      <label>ذهب/فضة خاضعان للزكاة (درهم)<input type="number" id="zMetals" min="0" value="0"></label>
-      <label>ديون مرجوّة التحصيل (درهم)<input type="number" id="zReceivable" min="0" value="0"></label>
-      <label>النصاب المعتمد (درهم)<input type="number" id="zNisab" min="0" value="0"></label>
-      <label>ملاحظات/تاريخ الحول<input type="text" id="zNote" placeholder="مثلاً: تاريخ حول المال"></label>
-    </div><div class="zakat-result"><div><small>مجموع المدخلات</small><strong id="zTotal">0.00 د.م.</strong></div><div><small>تقدير 2.5% إذا تحققت الشروط</small><strong id="zDue">0.00 د.م.</strong></div><div><small>حالة النصاب وفق الرقم المدخل</small><strong id="zStatus">غير محدد</strong></div></div><button class="secondary" id="saveZakatSnapshot">حفظ هذا التقدير</button></div>
-    <div class="panel"><div class="panel-head"><h2>سجل أداء الزكاة</h2></div><div class="table-wrap"><table><thead><tr><th>التاريخ</th><th>السنة</th><th>المبلغ</th><th>البيان</th><th>إجراء</th></tr></thead><tbody id="zakatRows"></tbody></table></div></div>
-  </section>
-
-  <section id="page-notes" class="page">
-    <div class="page-heading"><div><span class="eyebrow">الأفكار وما يستحق المتابعة</span><h1>الملاحظات والأهداف</h1><p>دوّن ما يخطر ببالك، وحدّد أهدافك دون ضغط يومي.</p></div></div>
-    <div class="two-col"><div class="panel"><h2>ملاحظة سريعة</h2><textarea id="noteText" rows="5" placeholder="اكتب فكرة أو معلومة أو أمراً تريد تذكره..."></textarea><button class="primary" id="saveNote">حفظ الملاحظة</button><div id="notesList" class="notes-list"></div></div><div class="panel"><h2>أهدافي</h2><div class="inline-form"><input id="goalText" placeholder="اكتب هدفاً واضحاً"><select id="goalPeriod"><option>شهري</option><option>ربع سنوي</option><option>سنوي</option><option>طويل المدى</option></select><button class="secondary" id="addGoal">إضافة</button></div><div id="goalsList" class="notes-list"></div></div></div>
-  </section>
-
-  <section id="page-reports" class="page">
-    <div class="page-heading"><div><span class="eyebrow">المراجعة واتخاذ القرار</span><h1>التقارير</h1><p>ملخص يساعدك على رؤية الصورة بوضوح.</p></div><div><button class="secondary" id="exportCsv">تصدير الحركات CSV</button><button class="secondary" id="printReport">طباعة التقرير</button></div></div>
-    <div id="reportContent" class="report-grid"></div>
-  </section>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#a66f50"><title>وِصال | صلة الرحم</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="brand"><b>وِصال</b><small>تذكير يقرّبك من أرحامك</small></div><button id="backup">تصدير نسخة احتياطية ↓</button></header>
+<main><section class="hero"><span>صلةٌ تُرضي الرحمن</span><h1>أرحامك أولى بوقتك<br>ومودّتك.</h1><p>تذكّرهم، تفقد أحوالهم، وبادر بالوصل؛ فربّ اتصال قصير أدخل سروراً عظيماً.</p></section>
+<nav><button class="active" data-tab="home">الرئيسية</button><button data-tab="people">أقاربي</button><button data-tab="tree">شجرة العائلة</button><button data-tab="fiqh">فقه الصلة</button><button data-tab="dead">الأموات</button></nav>
+<section id="home" class="page active"><div class="stats"><article><b id="total">0</b><small>الأقارب المسجلون</small></article><article><b id="due">0</b><small>تذكيرات مستحقة</small></article><article><b id="today">0</b><small>تواصل اليوم</small></article></div><div class="card"><label>زاد اليوم</label><p id="quote"></p><small id="source"></small><button id="next">تذكير آخر ↶</button></div><div class="heading"><h2>حان وقت الاطمئنان</h2><button id="add">＋ إضافة شخص</button></div><div id="dueList"></div><p id="emptyHome" class="empty">لا توجد تذكيرات مستحقة حالياً.</p></section>
+<section id="people" class="page"><div class="heading"><div><h2>أقاربي</h2><small>رتّب الأشخاص بحسب نوع القرابة وحالتهم.</small></div><button id="add2">＋ إضافة شخص</button></div><div class="filters"><button class="sel" data-filter="all">الكل</button><button data-filter="paternal">جهة الأب</button><button data-filter="maternal">جهة الأم</button><button data-filter="parents">الوالدان</button><button data-filter="children">الأبناء</button><button data-filter="siblings">الإخوة</button><button data-filter="alive">الأحياء</button><button data-filter="deceased">المتوفون</button><button data-filter="friends">أصدقاء الوالدين</button></div><div id="groups"></div><p id="emptyPeople" class="empty">أضف الوالدين ثم بقية الأقارب من جهتي الأب والأم.</p></section>
+<section id="tree" class="page"><h2>شجرة العائلة</h2><div class="switch"><button class="sel" data-branch="paternal">عائلة الأب</button><button data-branch="maternal">عائلة الأم</button></div><div id="treeBox" class="card"></div><small>هذه نسخة تنظيمية بحسب جهة القرابة، وليست بعدُ محرر نسب تفاعلياً يربط كل فرد بأبيه وأمه وأبنائه.</small></section>
+<section id="fiqh" class="page"><h2>فقه صلة الرحم</h2><div class="notice"><b>تنبيه:</b> مسائل تحديد الرحم الواجبة ودرجات الصلة فيها تفصيل وخلاف بين أهل العلم. هذا دليل توعوي مختصر وليس فتوى لحالة خاصة.</div>
+<details open><summary>ما معنى صلة الرحم؟</summary><p>الإحسان إلى الأقارب وإيصال الخير إليهم ودفع الشر عنهم بحسب القدرة والحاجة والعرف. وتكون بالزيارة والسلام والاتصال والرسالة والهدية وقضاء الحاجة والمواساة والمساعدة.</p></details>
+<details><summary>ما الصلة الواجبة والمستحبة؟</summary><p>أصل صلة الرحم واجب وقطيعتها محرمة. واختلف الفقهاء في حد الرحم التي تتأكد فيها حرمة القطيعة: فقصرها بعضهم على ذوي المحارم، ووسّعها آخرون إلى سائر الأقارب. كما تختلف صورة الصلة بحسب درجة القرابة والحاجة والقدرة والعرف؛ فلا يصح وضع حكم آلي موحد لكل قريب. أما الزيادة في الإحسان فوق القدر المتعين فمن الصلة المستحبة.</p><p>للمراجعة: <a href="https://www.islamweb.net/ar/fatwa/232465/" target="_blank">خلاف العلماء في حد الرحم</a> · <a href="https://www.islamweb.net/ar/fatwa/478084/" target="_blank">الصلة بحسب العرف</a>.</p></details>
+<details><summary>فضل صلة الرحم وآثارها</summary><ul><li>امتثال أمر الله: ﴿وَاتَّقُوا اللَّهَ الَّذِي تَسَاءَلُونَ بِهِ وَالْأَرْحَامَ﴾ [النساء: 1].</li><li>سبب لبسط الرزق والبركة في الأثر: «من أحب أن يبسط له في رزقه وينسأ له في أثره فليصل رحمه» متفق عليه.</li><li>من علامات الإيمان: «من كان يؤمن بالله واليوم الآخر فليصل رحمه» متفق عليه.</li><li>تقوية المودة والتراحم والتكافل وإزالة الوحشة.</li></ul></details>
+<details><summary>حكم القطيعة وجزاؤها</summary><p>قطيعة الرحم من كبائر الذنوب، وجاء الوعيد الشديد فيها. قال تعالى: ﴿فَهَلْ عَسَيْتُمْ إِنْ تَوَلَّيْتُمْ... وَتُقَطِّعُوا أَرْحَامَكُمْ﴾ [محمد: 22]. وقال ﷺ: «لا يدخل الجنة قاطع» متفق عليه، أي قاطع رحم. ولا يُنزّل الوعيد على شخص بعينه ولا يُحكم على مآله.</p></details>
+<details><summary>هل تسقط الصلة إذا أساء القريب؟</summary><p>الأصل أن الإساءة لا تبيح القطيعة المحرمة، لكن الصلة لا تعني قبول الاعتداء أو تمكين الضرر. يمكن اختيار وسيلة آمنة كرسالة أو سلام أو وساطة موثوقة، واستفتاء أهل العلم في الحالة الخاصة.</p><p>«ليس الواصل بالمكافئ، ولكن الواصل الذي إذا قطعت رحمه وصلها» رواه البخاري.</p></details>
+<details><summary>صلة أصدقاء الوالد والوالدة</summary><p>أصدقاء الوالدين ليسوا أرحاماً بالنسب، لكن الإحسان إليهم وإكرامهم من البر والوفاء للوالدين. قال ﷺ: «إن أبر البر صلة الرجل أهل ود أبيه» رواه مسلم. لذلك خُصص لهم تصنيف مستقل في التطبيق.</p></details>
+<details><summary>صلة الأرحام بعد وفاتهم وزيارة قبورهم</summary><p>من البر بالميت الدعاء والاستغفار والصدقة عنه وقضاء ديونه وحقوقه وإنفاذ وصيته المشروعة وصلة أقاربه وأصدقائه. قال ﷺ: «إذا مات الإنسان انقطع عنه عمله إلا من ثلاثة…» رواه مسلم. وتشرع زيارة القبور للاعتبار وتذكر الآخرة والدعاء للأموات، مع مراعاة آداب الزيارة والأحكام الشرعية؛ وفي بعض التفاصيل خلاف فقهي.</p></details>
+<div class="notice">منهج المحتوى: تقديم القرآن والأحاديث الصحيحة مع عزوها، والفصل بين النص الشرعي وشرح العلماء، وعرض مسائل الخلاف بإنصاف.</div></section>
+<section id="dead" class="page"><h2>أرحامنا الذين رحلوا</h2><div class="card"><b>﴿رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ﴾</b><small>الحشر: 10</small></div><div id="deadList"></div><p id="emptyDead" class="empty">سجّل حالة القريب «متوفى» ليظهر هنا.</p><h3>كيف نبرّ من رحلوا؟</h3><div class="tiles"><article><b>الدعاء والاستغفار</b><p>الدعاء لهم بالرحمة والمغفرة.</p></article><article><b>الصدقة عنهم</b><p>الصدقة المشروعة عن الميت.</p></article><article><b>قضاء الحقوق</b><p>السعي في أداء ديونهم وحقوق الناس.</p></article><article><b>صلة أحبابهم</b><p>الإحسان إلى أقاربهم وأصدقائهم وفاءً لهم.</p></article><article><b>زيارة القبور</b><p>للاتعاظ والدعاء للأموات مع مراعاة الآداب والأحكام.</p></article></div></section>
 </main>
-</div>
-
-<dialog id="taskDialog"><form method="dialog" id="taskForm"><div class="modal-head"><h2>مهمة جديدة</h2><button class="close" value="cancel">×</button></div><input type="hidden" id="taskId"><label>عنوان المهمة<input id="taskTitle" required maxlength="120" placeholder="ماذا تريد أن تنجز؟"></label><div class="form-grid"><label>اليوم<input type="date" id="taskDate" required></label><label>الوقت<input type="time" id="taskTime"></label><label>الأولوية<select id="taskPriority"><option value="critical">قصوى</option><option value="high">مهمة</option><option value="normal" selected>عادية</option><option value="low">اختيارية</option></select></label><label>التذكير<select id="taskReminder"><option value="none">دون تذكير</option><option value="ontime">عند الموعد</option><option value="15">قبل 15 دقيقة</option><option value="60">قبل ساعة</option></select></label></div><label>تفاصيل<textarea id="taskDetails" rows="3"></textarea></label><button class="primary full" id="saveTask" value="default">حفظ المهمة</button></form></dialog>
-
-<dialog id="debtDialog"><form method="dialog" id="debtForm"><div class="modal-head"><h2>تسجيل دين أو مستحق</h2><button class="close" value="cancel">×</button></div><input type="hidden" id="debtId"><label>النوع<select id="debtType"><option value="owed">دين عليّ</option><option value="receivable">دين لي</option></select></label><label>اسم الطرف<input id="debtPerson" required></label><div class="form-grid"><label>المبلغ الأصلي (درهم)<input id="debtAmount" type="number" min="0.01" step="0.01" required></label><label>تاريخ الاستحقاق<input id="debtDue" type="date"></label><label>الأولوية<select id="debtPriority"><option value="critical">قصوى</option><option value="high">مهمة</option><option value="normal" selected>عادية</option></select></label></div><label>ملاحظات<input id="debtNote"></label><button class="primary full" id="saveDebt" value="default">حفظ</button></form></dialog>
-
-<dialog id="paymentDialog"><form method="dialog" id="paymentForm"><div class="modal-head"><h2>تسجيل أداء جزئي</h2><button class="close" value="cancel">×</button></div><input type="hidden" id="paymentDebtId"><label>المبلغ (درهم)<input id="paymentAmount" type="number" min="0.01" step="0.01" required></label><label>التاريخ<input id="paymentDate" type="date" required></label><label>ملاحظة<input id="paymentNote"></label><button class="primary full" id="savePayment" value="default">تسجيل العملية</button></form></dialog>
-
-<dialog id="transactionDialog"><form method="dialog" id="transactionForm"><div class="modal-head"><h2>تسجيل حركة مالية</h2><button class="close" value="cancel">×</button></div><label>النوع<select id="txType"><option value="expense">مصروف</option><option value="income">مدخول</option></select></label><label>البيان<input id="txTitle" required></label><div class="form-grid"><label>المبلغ (درهم)<input id="txAmount" type="number" min="0.01" step="0.01" required></label><label>التاريخ<input id="txDate" type="date" required></label><label>التصنيف<select id="txCategory"><option>ضروريات</option><option>الأسرة</option><option>التنقل</option><option>الصحة</option><option>الالتزامات</option><option>التعليم</option><option>الكماليات</option><option>الصدقات</option><option>مداخيل مهنية</option><option>أخرى</option></select></label></div><button class="primary full" id="saveTransaction" value="default">حفظ الحركة</button></form></dialog>
-
-<dialog id="zakatDialog"><form method="dialog" id="zakatForm"><div class="modal-head"><h2>تسجيل أداء زكاة</h2><button class="close" value="cancel">×</button></div><label>المبلغ المؤدى (درهم)<input id="zPaidAmount" type="number" min="0.01" step="0.01" required></label><label>التاريخ<input id="zPaidDate" type="date" required></label><label>السنة/البيان<input id="zPaidNote" placeholder="مثلاً: زكاة المال 1448هـ"></label><button class="primary full" id="saveZakat" value="default">حفظ الأداء</button></form></dialog>
-<div id="toast" class="toast"></div>
-<script src="app.js"></script>
-</body></html>
+<dialog id="personModal"><form id="personForm"><div class="modalhead"><h2 id="modalTitle">إضافة شخص</h2><button type="button" id="close">×</button></div><input type="hidden" id="pid"><label>الاسم<input id="name" required></label><label>نوع العلاقة<select id="relation"></select></label><label>جهة القرابة<select id="branch"><option value="paternal">من جهة الأب</option><option value="maternal">من جهة الأم</option><option value="both">الوالدان / الجهتان</option><option value="none">ليس من الأرحام</option></select></label><label>الحالة<select id="status"><option value="alive">على قيد الحياة</option><option value="deceased">متوفى / متوفاة</option></select></label><label>رقم الهاتف مع رمز الدولة<input id="phone" placeholder="+212..."></label><label>دورية التذكير<select id="interval"><option value="3">كل 3 أيام</option><option value="7" selected>أسبوعياً</option><option value="14">كل أسبوعين</option><option value="30">شهرياً</option><option value="60">كل شهرين</option><option value="90">كل 3 أشهر</option></select></label><label>آخر تواصل<input type="date" id="last"></label><label>ملاحظة<textarea id="note"></textarea></label><button class="primary" type="submit">حفظ</button></form></dialog>
+<dialog id="msgModal"><form><div class="modalhead"><h2>رسالة واتساب</h2><button type="button" id="closeMsg">×</button></div><p id="toPerson"></p><label>موضوع الرسالة<select id="kind"><option value="miss">اشتياق ومودة</option><option value="check">اطمئنان</option><option value="congrats">تهنئة</option><option value="sick">عيادة مريض</option><option value="thanks">شكر</option><option value="reconcile">مبادرة صلح</option><option value="visit">ترتيب زيارة</option><option value="dua">دعاء</option></select></label><label>اسم المرسل (اختياري)<input id="sender"></label><label>نص الرسالة<textarea id="message" rows="6"></textarea></label><button type="button" id="copy">نسخ الرسالة</button> <button type="button" class="primary" id="send">فتح واتساب</button><small>تُفتح الرسالة للمراجعة، ولا تُرسل تلقائياً.</small></form></dialog>
+<footer>وِصال · تذكير يقرّبك من أرحامك <small>نسخة تجريبية تحفظ البيانات محلياً على جهازك.</small></footer><script src="app.js"></script></body></html>
