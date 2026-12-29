@@ -11,7 +11,7 @@
 </head>
 <body>
 <header class="topbar">
-  <div class="brand"><div class="brand-mark">ت</div><div><strong>تدبير</strong><small>المساعد الشخصي لإدارة الحياة</small></div></div>
+  <div class="brand"><img class="brand-logo" src="logo-tadbeer.png" alt="شعار تدبير"><div class="brand-copy"><strong>تدبير</strong><small>وقتك أمانة • ومالك مسؤولية</small></div></div>
   <div class="top-actions"><span id="todayLabel"></span><button class="icon-btn" id="lockBtn" title="قفل التطبيق">🔒</button></div>
 </header>
 <div id="lockScreen" class="lock-screen hidden">
@@ -27,11 +27,11 @@
   <button class="nav-item" data-page="zakat">✧ <span>إدارة الزكاة</span></button>
   <button class="nav-item" data-page="notes">✎ <span>الملاحظات والأهداف</span></button>
   <button class="nav-item" data-page="reports">▤ <span>التقارير</span></button>
-  <div class="sidebar-foot">بياناتك محفوظة على هذا الجهاز</div>
+  <div class="sidebar-foot"><span class="side-logo">تدبير</span><br>بياناتك محلية على هذا الجهاز</div>
 </aside>
 <main class="main">
   <section id="page-home" class="page active">
-    <div class="page-heading"><div><span class="eyebrow">نظرة عامة</span><h1>لوحة القيادة</h1><p>رتّب يومك، وتابع التزاماتك، وخذ قراراتك بوعي.</p></div><button class="primary" data-action="quick-task">＋ مهمة جديدة</button></div>
+    <div class="page-heading home-hero"><div><span class="eyebrow">مساحة أكثر وعياً واتزاناً</span><h1>أحسن تدبير يومك</h1><p>خطّط بوضوح، أنجز بهدوء، وتابع مالك والتزاماتك بحكمة.</p></div><button class="primary" data-action="quick-task">＋ مهمة جديدة</button></div>
     <div class="summary-grid" id="summaryCards"></div>
     <div class="dashboard-grid">
       <div class="panel"><div class="panel-head"><h2>مهام اليوم</h2><button class="text-btn" data-goto="tasks">عرض الكل ←</button></div><div id="todayTasks" class="task-list"></div></div>

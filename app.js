@@ -90,3 +90,30 @@ const settingsBtn=document.createElement('button');settingsBtn.className='nav-it
 const file=document.createElement('input');file.type='file';file.accept='application/json';file.id='importFile';file.hidden=true;file.onchange=async()=>{try{let data=JSON.parse(await file.files[0].text());if(!data.tasks||!data.debts||!data.transactions)throw Error();if(confirm('سيتم استبدال البيانات الحالية بالنسخة المختارة. هل تتابع؟')){db=data;save();toast('تم استرجاع النسخة الاحتياطية')}}catch{toast('تعذر قراءة ملف النسخة الاحتياطية')}};document.body.append(file);
 if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 renderAll();
+
+// Local reminders are checked while the app remains open.
+let sentReminderKeys=new Set();
+async function enableTaskNotifications(){
+ if(!('Notification' in window)){toast('هذا المتصفح لا يدعم إشعارات النظام');return}
+ const permission=await Notification.requestPermission();
+ toast(permission==='granted'?'تم تفعيل إشعارات المهام':'لم يتم السماح بالإشعارات');
+}
+function checkTaskReminders(){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const now=new Date();
+ db.tasks.forEach(t=>{
+  if(t.status==='done'||!t.date||!t.time||t.reminder==='none')return;
+  const target=new Date(t.date+'T'+t.time+':00');
+  const offset=t.reminder==='ontime'?0:Number(t.reminder);
+  const fireAt=new Date(target.getTime()-offset*60000);
+  const key=t.id+'_'+fireAt.toISOString();
+  if(now>=fireAt&&now<new Date(fireAt.getTime()+60000)&&!sentReminderKeys.has(key)){
+   sentReminderKeys.add(key);new Notification('تذكير من تدبير',{body:t.title,tag:key});
+  }
+ });
+}
+setInterval(checkTaskReminders,15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkTaskReminders()});
+const notifyButton=document.createElement('button');
+notifyButton.className='nav-item';notifyButton.innerHTML='♧ <span>تفعيل إشعارات المهام</span>';
+notifyButton.onclick=enableTaskNotifications;document.querySelector('.sidebar').append(notifyButton);
